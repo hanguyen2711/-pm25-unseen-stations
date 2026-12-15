@@ -6,7 +6,7 @@ The code compares seen-station and leave-one-station-out (unseen-station) evalua
 
 ## Data
 
-The raw data are not included. Download them from the original sources and put them in a `data/` folder:
+The raw data are not included. Download them from the original sources and put them in a `data/` folder next to the scripts:
 
 | Network | Source | Files used |
 |---|---|---|
@@ -25,29 +25,29 @@ pip install -r requirements.txt
 
 ```bash
 # 1. Experiments (all networks, 3 seeds). Seoul was run with --mlp-cap 40000, the others with the default.
-python code/run_full.py --beijing data/beijing --hcmc "data/hcmc/Air Quality Ho Chi Minh City.csv" \
+python run_full.py --beijing data/beijing --hcmc "data/hcmc/Air Quality Ho Chi Minh City.csv" \
     --delhi data/delhi --seoul-info data/seoul/Measurement_info.csv \
     --seoul-stations data/seoul/Measurement_station_info.csv --out results_full --seeds 42 43 44
 # 2. Summaries, bootstrap intervals and rank correlations
-python code/analyze_full.py results_full
+python analyze_full.py results_full
 # 3. SHAP case studies
-python code/shap_analysis.py "data/hcmc/Air Quality Ho Chi Minh City.csv" data/delhi results_full/shap
+python shap_analysis.py "data/hcmc/Air Quality Ho Chi Minh City.csv" data/delhi results_full/shap
 # 4. Figures and LaTeX tables
-python code/figures_full_en.py results_full figures
-python code/make_tables.py results_full tables "data/hcmc/Air Quality Ho Chi Minh City.csv" data/delhi
+python figures_full_en.py results_full figures
+python make_tables.py results_full tables "data/hcmc/Air Quality Ho Chi Minh City.csv" data/delhi
 ```
 
 `merge_full.py` merges results that were run in several batches (`--only` lets `run_full.py` run a subset of networks).
 
 ## Results
 
-`results/` holds the result tables used in the paper:
+The result tables used in the paper are in the repository root:
 
 - `summary_full.csv`: RMSE at seen and unseen stations, unseen-station penalty and comparison with the network mean, with 95% station-bootstrap intervals
 - `per_station_full.csv`: metrics per station, model, setting and seed
 - `network_info_full.json`: station counts and heterogeneity of each network
 - `season_full.csv`: errors by season
-- `shap/shap_cases.csv`: TreeSHAP case studies
+- `shap_cases.csv`: TreeSHAP case studies
 
 ## Files
 
