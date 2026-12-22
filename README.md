@@ -8,7 +8,7 @@ It also contains: leave-group-out (20 % and 50 % of the stations hidden) and lea
 
 ## Demo
 
-An interactive demo (in Vietnamese) is in `docs/index.html`; it opens in any browser without a server. The user hides one of the six stations in Ho Chi Minh City; ridge regression is then retrained in the browser on the other five, with the same cleaning, features and strict protocol as `run_full.py --strict`. All other figures shown, including the LightGBM curve, are precomputed results of the paper.
+An interactive demo (in Vietnamese) is in `index.html` (online: https://hanguyen2711.github.io/-pm25-unseen-stations/); it opens in any browser without a server. The user hides one of the six stations in Ho Chi Minh City; ridge regression is then retrained in the browser on the other five, with the same cleaning, features and strict protocol as `run_full.py --strict`. All other figures shown, including the LightGBM curve, are precomputed results of the paper.
 
 ## Data
 
