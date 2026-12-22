@@ -55,13 +55,22 @@ cols = ["tag", "model", "n_stations", "rmse_seen", "rmse_unseen", "gap_mean_pct"
         "gap_max_pct", "worst_station", "unseen_vs_networkmean_pct", "vs_nm_ci_lo", "vs_nm_ci_hi", "rmse_networkmean"]
 print(summ[cols].round(2).to_string(index=False))
 
-clean = ["Seoul", "Beijing", "Delhi", "HCMC"]
-print("\nSpearman (n=4 networks) heterogeneity vs mean gap:")
+clean = [t for t in ["Seoul", "Beijing", "Delhi", "HCMC", "Slovenia", "Bengaluru", "Hyderabad"] if t in set(summ.tag)]
+import itertools
+def exact_spearman(x, y):
+    """Spearman rho with exact two-sided permutation p (all n! orderings)."""
+    rho = spearmanr(x, y)[0]
+    perms = [spearmanr(x, np.array(y)[list(pm)])[0] for pm in itertools.permutations(range(len(y)))]
+    return rho, float(np.mean(np.abs(perms) >= abs(rho) - 1e-12))
+rows_sp = []
+print(f"\nSpearman (n={len(clean)} networks) heterogeneity vs mean gap, exact permutation p:")
 for m in ["Ridge", "LightGBM", "MLP"]:
     sub = summ[(summ.model == m) & summ.tag.isin(clean)].set_index("tag").loc[clean]
     for h in ["cv_station_means", "mean_pairwise_corr"]:
-        rho, p = spearmanr(sub[h], sub["gap_mean_pct"])
-        print(f"  {m:8s} {h:20s} rho={rho:+.2f} p={p:.3f}")
+        rho, p = exact_spearman(sub[h].values, sub["gap_mean_pct"].values)
+        rows_sp.append({"model": m, "heterogeneity": h, "n_networks": len(clean), "rho": rho, "p_exact": p})
+        print(f"  {m:8s} {h:20s} rho={rho:+.2f} p_exact={p:.3f}")
+pd.DataFrame(rows_sp).to_csv(res / "spearman_networks.csv", index=False)
 
 # season breakdown (unseen vs seen, LightGBM and Ridge)
 seas_cols = [c for c in s.columns if c.startswith("rmse_") and c not in ("rmse_seen", "rmse_unseen")]

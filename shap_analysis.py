@@ -38,7 +38,8 @@ for city, df, met, split, stations in cases:
     m_seen = RF.fit_lgb(tr_all, feats, 42)
     for s in stations:
         te = te_all[te_all["station"] == s]
-        tr = tr_all[tr_all["station"] != s]
+        ds, _ = P.build_t2(df[df["station"] != s], met)  # strict: aggregates rebuilt without s
+        ds = ds.dropna(subset=["y", "net_mean"]); tr = ds[ds["t"] < split]
         m_un = RF.fit_lgb(tr, feats, 42)
         for setting, m in [("seen", m_seen), ("unseen", m_un)]:
             ex = shap.TreeExplainer(m)

@@ -1,0 +1,13 @@
+city,station_id,station_name,latitude,longitude,source
+Hyderabad,TG001,Bollaram Industrial Area,17.540891,78.358528,CPCB CAAQMS station list (app.cpcbccr.com/ccr_docs/caaqms_list_All_India.pdf); identical to 4 decimals with huggingface.co/datasets/Zeel/C1
+Hyderabad,TG002,Central University,17.460103,78.334361,CPCB CAAQMS station list (app.cpcbccr.com/ccr_docs/caaqms_list_All_India.pdf); identical to 4 decimals with huggingface.co/datasets/Zeel/C1
+Hyderabad,TG003,ICRISAT Patancheru,17.5184,78.278777,CPCB CAAQMS station list (app.cpcbccr.com/ccr_docs/caaqms_list_All_India.pdf); identical to 4 decimals with huggingface.co/datasets/Zeel/C1
+Hyderabad,TG004,IDA Pashamylaram,17.53169,78.218939,CPCB CAAQMS station list (app.cpcbccr.com/ccr_docs/caaqms_list_All_India.pdf); identical to 4 decimals with huggingface.co/datasets/Zeel/C1
+Hyderabad,TG005,Sanathnagar,17.455946,78.433215,CPCB CAAQMS station list (app.cpcbccr.com/ccr_docs/caaqms_list_All_India.pdf); identical to 4 decimals with huggingface.co/datasets/Zeel/C1
+Hyderabad,TG006,Zoo Park,17.349694,78.451437,CPCB CAAQMS station list (app.cpcbccr.com/ccr_docs/caaqms_list_All_India.pdf); identical to 4 decimals with huggingface.co/datasets/Zeel/C1
+Bengaluru,KA002,BTM Layout,12.9135218,77.5950804,CPCB CAAQMS station list (app.cpcbccr.com/ccr_docs/caaqms_list_All_India.pdf); identical to 4 decimals with huggingface.co/datasets/Zeel/C1
+Bengaluru,KA003,BWSSB Kadabesanahalli,12.9352049,77.6814488,CPCB CAAQMS station list (app.cpcbccr.com/ccr_docs/caaqms_list_All_India.pdf); identical to 4 decimals with huggingface.co/datasets/Zeel/C1
+Bengaluru,KA004,Bapuji Nagar,12.951913,77.539784,CPCB CAAQMS station list (app.cpcbccr.com/ccr_docs/caaqms_list_All_India.pdf); identical to 4 decimals with huggingface.co/datasets/Zeel/C1
+Bengaluru,KA007,Hombegowda Nagar,12.938539,77.5901,CPCB CAAQMS station list (app.cpcbccr.com/ccr_docs/caaqms_list_All_India.pdf); identical to 4 decimals with huggingface.co/datasets/Zeel/C1
+Bengaluru,KA009,Peenya,13.0270199,77.494094,CPCB CAAQMS station list (app.cpcbccr.com/ccr_docs/caaqms_list_All_India.pdf); identical to 4 decimals with huggingface.co/datasets/Zeel/C1
+Bengaluru,KA011,Silk Board,12.917348,77.622813,CPCB CAAQMS station list (app.cpcbccr.com/ccr_docs/caaqms_list_All_India.pdf); identical to 4 decimals with huggingface.co/datasets/Zeel/C1

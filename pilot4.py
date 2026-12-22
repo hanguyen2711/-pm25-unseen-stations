@@ -123,3 +123,22 @@ def load_seoul_raw(info_csv, station_csv, clean=True):
     if clean:
         p.loc[p["Instrument status"] != 0, "PM2.5"] = np.nan
     return p[["station", "t", "PM2.5"]], [], [], pd.Timestamp("2019-01-01")
+
+
+def load_slovenia(folder):
+    """Vrbancic (2026), Mendeley Data 10.17632/p86hnykz3d.2: 21 stations, hourly, 2024-05-02 to 2025-12-11.
+    PM10 is the only other pollutant. The column labelled 'precipitation' ranges 21-100 (probably relative
+    humidity); it is used as given. Wind direction (about half missing) and cloud labels are not used.
+    Split fixed before modelling: test from 2025-06-01."""
+    fs = sorted(glob.glob(str(Path(folder) / "E*.csv")))
+    out = []
+    for f in fs:
+        d = pd.read_csv(f)
+        d["station"] = Path(f).stem
+        d["t"] = pd.to_datetime(d["datetime"])
+        out.append(d)
+    df = pd.concat(out, ignore_index=True)
+    df = df.rename(columns={"temperature": "temp", "pressure": "pres", "wind_speed": "wspm"})
+    pol = ["PM10"]
+    met = ["temp", "rain", "pres", "precipitation", "wspm"]
+    return df[["station", "t", "PM2.5"] + pol + met], pol, met, pd.Timestamp("2025-06-01")

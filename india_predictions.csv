@@ -1,0 +1,3 @@
+network,stations,mean_pairwise_corr,min_pairwise_corr,cv_station_means,pm25_station_mean_min,pm25_station_mean_max,pred_H1_ridge_gap_pct,pred_H2_ridge_gap_pct,H1_fit,H2_fit,H3
+Bengaluru,6,0.3403353132819976,0.0969596921803925,0.13050897311862555,27.444391920928233,40.52439903689724,3.76214294192076,4.627524785730844,gap = -1.22 + 38.20*CV (4 original networks),gap = 9.73 + -2.85*ln(stations) (5 networks),no learned model clearly better than NetworkMean
+Hyderabad,6,0.8170481303024263,0.7309994963711325,0.12086466751645968,35.94021277885548,48.748925501432666,3.393754169997073,4.627524785730844,gap = -1.22 + 38.20*CV (4 original networks),gap = 9.73 + -2.85*ln(stations) (5 networks),no learned model clearly better than NetworkMean

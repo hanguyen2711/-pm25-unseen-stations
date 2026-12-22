@@ -14,8 +14,8 @@ S = pd.read_csv(res / "summary_full.csv")
 r = pd.read_csv(res / "per_station_full.csv")
 BLUE, ORANGE, AQUA, INK, INK2, GRID = "#257de0", "#f47230", "#00b894", "#191919", "#666666", "#e6e6e6"
 COL = {"Ridge": ORANGE, "LightGBM": BLUE, "MLP": AQUA}
-NAME = {"Seoul": "Seoul", "Beijing": "Beijing", "Delhi": "Delhi", "HCMC": "HCMC"}
-CLEAN = ["Seoul", "Beijing", "Delhi", "HCMC"]
+NAME = {"Seoul": "Seoul", "Beijing": "Beijing", "Delhi": "Delhi", "HCMC": "HCMC", "Slovenia": "Slovenia", "Bengaluru": "Bengaluru", "Hyderabad": "Hyderabad"}
+CLEAN = [t for t in ["Seoul", "Beijing", "Delhi", "HCMC", "Slovenia", "Bengaluru", "Hyderabad"] if t in set(pd.read_csv(Path(sys.argv[1]) / "summary_full.csv").tag)]
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.edgecolor": INK2, "xtick.color": INK2, "ytick.color": INK2, "axes.labelcolor": INK})
 
@@ -31,13 +31,15 @@ for m in ["Ridge", "LightGBM", "MLP"]:
 for t in CLEAN:
     x = S[(S.tag == t)].cv_station_means.iloc[0]
     y = S[(S.tag == t)].gap_ci_hi.max()
-    ax.annotate(NAME[t], (x, y), xytext=(0, 6), textcoords="offset points", ha="center", color=INK)
+    dx, ha = {"Hyderabad": (-6, "right"), "Delhi": (0, "center"), "Bengaluru": (8, "left")}.get(t, (0, "center"))
+    dy = {"Delhi": 18}.get(t, 6)
+    ax.annotate(NAME[t], (x, y), xytext=(dx, dy), textcoords="offset points", ha=ha, color=INK)
 ax.axhline(0, color=INK2, lw=0.8)
 ax.set_xlabel("Network heterogeneity (CV of station mean PM2.5)")
 ax.set_ylabel("Unseen vs. seen RMSE (%)")
 ax.grid(color=GRID, zorder=0)
 ax.legend(frameon=False, loc="upper left")
-ax.set_title("Unseen-station penalty grows with network heterogeneity",
+ax.set_title("Unseen-station penalty and network heterogeneity",
              loc="left", fontsize=10, color=INK)
 fig.tight_layout()
 fig.savefig(out / "fig1_heterogeneity_vs_gap.png", dpi=180)
